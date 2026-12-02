@@ -34,7 +34,7 @@ PRESETS = {
 }
 
 # ---------- project info (EDIT THESE) ----------
-TEAM = ["Tyler Mahaffey", "[Name 2]", "[Name 3]"]
+TEAM = ["Tyler Mahaffey", "Sinead Cook"]
 COURSE = "DS 201, Lafayette College"
 
 
@@ -142,11 +142,10 @@ def render_overview():
     # 3. Problem statement
     st.subheader("Problem Statement")
     st.markdown(
-        "Investors often hold a diversified stock portfolio, only to watch it fall sharply in a crash "
-        "because stocks tend to move together when markets panic. **Can tilting toward low-volatility, "
-        "high-dividend, or value stocks reduce losses during major crises (Dot-Com, Financial Crisis, "
-        "COVID) without giving up too much long-run return?** This app lets you build a blend of "
-        "strategies, see how it behaved in each crash, and search for the best mix."
+        "Amatuer investors often struggle to diversify their portfolio and often rely on picking individual 
+        stocks at random or the 60/40 stock-to-bond ratio which can leave them extremely vulnerable to market 
+        volatility. We seek to identify how well diversified stocks portfolios can perform in times of market 
+        downturn and stock characteristics that maximize risk adjusted returns."
     )
 
     # 4. Data sources
