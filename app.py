@@ -162,7 +162,7 @@ def render_overview():
         st.markdown(
             f"- Monthly frequency, {len(full)} months of strategy returns\n"
             "- Variables: strategy returns, market excess return (`mktrf`), risk-free rate (`rf`)\n"
-            "- Stock universe: [N] S&P 500 stocks over the sample\n"
+            "- Stock universe: S&P 500 stocks over the sample\n"
             "- Three crisis windows defined by hand (see sidebar)"
         )
     with st.expander("Limitations"):
@@ -174,7 +174,7 @@ def render_overview():
     with st.expander("Ethical considerations"):
         st.markdown(
             "- This is a educational project, and based on past performances, it should not be used for financial advice as results may vary\n"
-            "- Data licensing and proper attribution of [source]\n"
+            "- Data licensing and proper attribution of datasets\n"
             "- No personal data is used"
         )
 
