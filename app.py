@@ -206,11 +206,7 @@ def render_overview():
                     f"({sh.max():.2f}) vs. {sh[BENCH]:.2f} for the S&P 500.")
     for f in findings:
         st.markdown(f"- {f}")
-    st.markdown(
-        "- [Add: what the correlation table shows about diversification in crashes]\n"
-        "- [Add: what the optimizer suggests, and the trade-off between crash protection and return]\n"
-        "- [Add: main caveat / takeaway]"
-    )
+    
 
     st.markdown("**Growth of $1 by strategy**")
     g = (1 + full[STRATS]).cumprod()
