@@ -32,8 +32,7 @@ PRESETS = {
     "All four (25% each)": {s: .25 for s in STRATS},
     "50% High Div / 50% Value": {"High Dividend": .5, "Value": .5},
 }
- ---------- project info ----------
-TEAM = ["Tyler Mahaffey", "Sinead Cook"]
+
 
 
 # ---------- data + math ----------
