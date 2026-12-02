@@ -30,7 +30,6 @@ PRESETS = {
 
 # ---------- Team info ----------
 TEAM = ["Tyler Mahaffey", "Sinead Cook"]
-COURSE = "DS 201"
 
 
 # ---------- data + math ----------
