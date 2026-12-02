@@ -33,6 +33,9 @@ PRESETS = {
     "50% High Div / 50% Value": {"High Dividend": .5, "Value": .5},
 }
 
+# ---------- project info (EDIT THESE) ----------
+TEAM = ["Tyler Mahaffey", "[Name 2]", "[Name 3]"]
+COURSE = "DS 201, Lafayette College"
 
 
 # ---------- data + math ----------
@@ -123,7 +126,130 @@ st.title("Crisis Portfolio Optimizer")
 st.caption("Mix our low-volatility, high-dividend, value and full-market portfolios (top 20% each December, "
            "held the next year, equal-weighted) and see how the blend holds up in market crashes.")
 
-tab1, tab2, tab3 = st.tabs(["Portfolio Optimizer", "Strategy Performance", "Correlations"])
+tab0, tab1, tab2, tab3 = st.tabs(["Project Overview", "Portfolio Optimizer",
+                                  "Strategy Performance", "Correlations"])
+
+
+# =====================================================================
+def render_overview():
+    # Full-sample numbers (ignore the sidebar year filter so the overview is stable)
+    full = port.dropna(subset=STRATS)
+    S_full = summarize(full[STRATS], full.rf)
+
+    st.header("Crisis Portfolio Optimizer")
+    st.markdown(f"**Team:** {', '.join(TEAM)}  \n{COURSE}")
+
+    # 3. Problem statement
+    st.subheader("Problem Statement")
+    st.markdown(
+        "Investors often hold a diversified stock portfolio, only to watch it fall sharply in a crash "
+        "because stocks tend to move together when markets panic. **Can tilting toward low-volatility, "
+        "high-dividend, or value stocks reduce losses during major crises (Dot-Com, Financial Crisis, "
+        "COVID) without giving up too much long-run return?** This app lets you build a blend of "
+        "strategies, see how it behaved in each crash, and search for the best mix."
+    )
+
+    # 4. Data sources
+    st.subheader("Data Sources")
+    st.markdown(
+        "- **Source:** [describe, e.g., CRSP/Compustat via WRDS for stock returns; Kenneth French Data "
+        "Library for `mktrf` and `rf`]\n"
+        f"- **Coverage:** {full.index[0]} to {full.index[-1]} ({len(full)} months with all four strategies), "
+        "monthly returns\n"
+        "- **Strategies:** each December we rank S&P 500 stocks and take the top 20% on low volatility, "
+        "dividend yield, or value; hold for the next year, equal-weighted. 'All S&P 500' is the benchmark."
+    )
+    with st.expander("Key characteristics"):
+        st.markdown(
+            f"- Monthly frequency, {len(full)} months of strategy returns\n"
+            "- Variables: strategy returns, market excess return (`mktrf`), risk-free rate (`rf`)\n"
+            "- Stock universe: [N] S&P 500 stocks over the sample\n"
+            "- Three crisis windows defined by hand (see sidebar)"
+        )
+    with st.expander("Limitations"):
+        st.markdown(
+            "- **Survivorship bias:** [does the data include delisted firms?]\n"
+            "- **Hindsight:** the optimizer picks the best mix on the same data it is judged on (in-sample)\n"
+            "- Only three crises, so conclusions rest on a small number of events\n"
+            "- Ignores transaction costs, taxes, and rebalancing frictions\n"
+            "- Crisis windows were chosen by us, and results are sensitive to the exact dates"
+        )
+    with st.expander("Ethical considerations"):
+        st.markdown(
+            "- Educational project, **not financial advice**; past performance does not predict future results\n"
+            "- Risk of overconfidence: a backtested 'optimal' mix can mislead users\n"
+            "- Data licensing and proper attribution of [source]\n"
+            "- No personal data is used"
+        )
+
+    # 5. Approach
+    st.subheader("Analysis and Modeling Approach")
+    st.markdown(
+        "1. Built four equal-weighted strategy portfolios from stock-level data (`Preliminary_Code.ipynb`)\n"
+        "2. Computed annualized return, volatility, Sharpe ratio, max drawdown, and CAPM alpha/beta\n"
+        "3. Measured performance and drawdown inside each crash window\n"
+        "4. Compared average stock-to-stock correlation in normal vs. crash periods\n"
+        "5. Built an interactive optimizer that grid-searches all 1,771 mixes (5% steps) against a chosen goal"
+    )
+
+    # 6. Results
+    st.subheader("Results and Key Insights")
+
+    findings = []
+    for name in CRASHES:
+        col = f"{name} Drawdown (%)"
+        d = S_full[col].dropna()
+        if len(d):
+            best, worst = d.idxmax(), d.idxmin()
+            findings.append(
+                f"**{name}:** {best} held up best (max drawdown {d[best]:.1f}%), while {worst} fell the "
+                f"most ({d[worst]:.1f}%). The S&P 500 fell {S_full.loc[BENCH, col]:.1f}%."
+            )
+    sh = S_full["Sharpe"]
+    findings.append(f"**Risk-adjusted return:** {sh.idxmax()} had the highest full-sample Sharpe ratio "
+                    f"({sh.max():.2f}) vs. {sh[BENCH]:.2f} for the S&P 500.")
+    for f in findings:
+        st.markdown(f"- {f}")
+    st.markdown(
+        "- [Add: what the correlation table shows about diversification in crashes]\n"
+        "- [Add: what the optimizer suggests, and the trade-off between crash protection and return]\n"
+        "- [Add: main caveat / takeaway]"
+    )
+
+    st.markdown("**Growth of $1 by strategy**")
+    g = (1 + full[STRATS]).cumprod()
+    g.index = g.index.to_timestamp()
+    figA, axA = plt.subplots(figsize=(11, 4.5))
+    g.plot(ax=axA, logy=True)
+    for a, b in CRASHES.values():
+        axA.axvspan(pd.Timestamp(a), pd.Period(b, "M").to_timestamp(how="end"), color="grey", alpha=0.2)
+    axA.set_ylabel("Growth of $1 (log scale)")
+    axA.set_xlabel("")
+    axA.set_title("Grey = crisis windows")
+    st.pyplot(figA)
+
+    st.markdown("**Maximum drawdown in each crisis (%)**")
+    dd_cols = [f"{c} Drawdown (%)" for c in CRASHES]
+    dd = S_full[dd_cols].copy()
+    dd.columns = list(CRASHES)
+    figB, axB = plt.subplots(figsize=(11, 4))
+    dd.plot.bar(ax=axB, rot=0)
+    axB.set_ylabel("Max drawdown (%)")
+    axB.axhline(0, color="black", lw=0.8)
+    st.pyplot(figB)
+
+    st.markdown("**Full-sample performance**")
+    st.dataframe(S_full[["Return (%/yr)", "Volatility (%/yr)", "Sharpe", "Max Drawdown (%)",
+                         "Worst Crisis Drawdown (%)"]].style.format("{:.2f}", na_rep="n/a"),
+                 width="stretch")
+
+    st.markdown("**Do stocks move together more in crashes?**")
+    st.dataframe(corr.style.format("{:.3f}"), width="stretch")
+
+
+with tab0:
+    render_overview()
+
 
 # =====================================================================
 def render_optimizer():
