@@ -151,7 +151,7 @@ def render_overview():
     # 4. Data sources
     st.subheader("Data Sources")
     st.markdown(
-        "- **Source:** [describe, e.g., CRSP/Compustat via WRDS for stock returns; Kenneth French Data "
+        "- **Source:** Wharton Research Data Services(WRDS) which contains databases such as CRSP and Ken-French "
         "Library for `mktrf` and `rf`]\n"
         f"- **Coverage:** {full.index[0]} to {full.index[-1]} ({len(full)} months with all four strategies), "
         "monthly returns\n"
@@ -167,16 +167,13 @@ def render_overview():
         )
     with st.expander("Limitations"):
         st.markdown(
-            "- **Survivorship bias:** [does the data include delisted firms?]\n"
-            "- **Hindsight:** the optimizer picks the best mix on the same data it is judged on (in-sample)\n"
+            "-Based on past performances so these stocks can have different outcomes in future crashes\n"
             "- Only three crises, so conclusions rest on a small number of events\n"
-            "- Ignores transaction costs, taxes, and rebalancing frictions\n"
-            "- Crisis windows were chosen by us, and results are sensitive to the exact dates"
+            "- Crisis windows were specific and chosen by us, and results are sensitive to the exact dates"
         )
     with st.expander("Ethical considerations"):
         st.markdown(
-            "- Educational project, **not financial advice**; past performance does not predict future results\n"
-            "- Risk of overconfidence: a backtested 'optimal' mix can mislead users\n"
+            "- This is a educational project, and based on past performances, it should not be used for financial advice as results may vary\n"
             "- Data licensing and proper attribution of [source]\n"
             "- No personal data is used"
         )
@@ -184,7 +181,7 @@ def render_overview():
     # 5. Approach
     st.subheader("Analysis and Modeling Approach")
     st.markdown(
-        "1. Built four equal-weighted strategy portfolios from stock-level data (`Preliminary_Code.ipynb`)\n"
+        "1. Built four equal-weighted strategy portfolios from stock-level data\n"
         "2. Computed annualized return, volatility, Sharpe ratio, max drawdown, and CAPM alpha/beta\n"
         "3. Measured performance and drawdown inside each crash window\n"
         "4. Compared average stock-to-stock correlation in normal vs. crash periods\n"
@@ -290,7 +287,7 @@ def render_optimizer():
                        delta_color=better)
 
     st.markdown("**In the crisis windows**")
-    crisis = pd.DataFrame({
+    crisis = pd.DataFrame({ 
         "Window": [f"{a} to {b}" for a, b in CRASHES.values()],
         "Your mix: return": [you[f"{c} Return (%)"] for c in CRASHES],
         "S&P 500: return": [sp[f"{c} Return (%)"] for c in CRASHES],
