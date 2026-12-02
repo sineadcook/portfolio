@@ -1,9 +1,4 @@
-"""Crisis Portfolio Optimizer.
-
-Reads the three result files saved by Preliminary_Code.ipynb:
-    data/portfolio_returns.csv   monthly returns of each strategy + mktrf + rf
-    data/metrics.csv             full-sample performance / CAPM table
-    data/correlations.csv        avg stock-to-stock correlation, normal vs crash
+"""Crisis Portfolio Optimizer
 """
 from pathlib import Path
 
