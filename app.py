@@ -167,7 +167,7 @@ def render_overview():
         )
     with st.expander("Limitations"):
         st.markdown(
-            "-Based on past performances so these stocks can have different outcomes in future crashes\n"
+            "- Based on past performances so these stocks can have different outcomes in future crashes\n"
             "- Only three crises, so conclusions rest on a small number of events\n"
             "- Crisis windows were specific and chosen by us, and results are sensitive to the exact dates"
         )
