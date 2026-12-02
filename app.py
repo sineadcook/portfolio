@@ -163,13 +163,13 @@ def render_overview():
             f"- Monthly frequency, {len(full)} months of strategy returns\n"
             "- Variables: strategy returns, market excess return (`mktrf`), risk-free rate (`rf`)\n"
             "- Stock universe: S&P 500 stocks over the sample\n"
-            "- Three crisis windows defined by hand (see sidebar)"
+            "- Three crisis windows defined by hand: Dot-Com Crash, Financial Crisis, Covid-19"
         )
     with st.expander("Limitations"):
         st.markdown(
             "- Based on past performances so these stocks can have different outcomes in future crashes\n"
-            "- Only three crises, so conclusions rest on a small number of events\n"
-            "- Crisis windows were specific and chosen by us, and results are sensitive to the exact dates"
+            "- Only three crises, so conclusions rest limited amount of events\n"
+            "- Crisis windows were chosen by us, and results are sensitive to the exact dates"
         )
     with st.expander("Ethical considerations"):
         st.markdown(
@@ -181,11 +181,11 @@ def render_overview():
     # 5. Approach
     st.subheader("Analysis and Modeling Approach")
     st.markdown(
-        "1. Built four equal-weighted strategy portfolios from stock-level data\n"
+        "1. Built 4 equally weighted strategy portfolios from stock-level data\n"
         "2. Computed annualized return, volatility, Sharpe ratio, max drawdown, and CAPM alpha/beta\n"
         "3. Measured performance and drawdown inside each crash window\n"
-        "4. Compared average stock-to-stock correlation in normal vs. crash periods\n"
-        "5. Built an interactive optimizer that grid-searches all 1,771 mixes (5% steps) against a chosen goal"
+        "4. Compared average stock-to-stock correlations in normal vs market crash periods\n"
+        "5. Created an interactive optimizer that grid-searches all 1,771 mixes against a chosen goal"
     )
 
     # 6. Results
