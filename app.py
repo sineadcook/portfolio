@@ -1,4 +1,4 @@
-"""DS 201 - Crisis Portfolio Optimizer.
+"""Crisis Portfolio Optimizer.
 
 Reads the three result files saved by Preliminary_Code.ipynb:
     data/portfolio_returns.csv   monthly returns of each strategy + mktrf + rf
