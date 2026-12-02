@@ -142,11 +142,11 @@ def render_overview():
     # 3. Problem statement
     st.subheader("Problem Statement")
     st.markdown(
-        "Amatuer investors often struggle to diversify their portfolio and often rely on picking individual 
-        stocks at random or the 60/40 stock-to-bond ratio which can leave them extremely vulnerable to market 
-        volatility. We seek to identify how well diversified stocks portfolios can perform in times of market 
-        downturn and stock characteristics that maximize risk adjusted returns."
-    )
+    "Amateur investors often struggle to diversify their portfolio and often rely on picking individual "
+    "stocks at random or the 60/40 stock-to-bond ratio, which can leave them extremely vulnerable to market "
+    "volatility. We seek to identify how well diversified stock portfolios can perform in times of market "
+    "downturn and which stock characteristics maximize risk-adjusted returns."
+)
 
     # 4. Data sources
     st.subheader("Data Sources")
