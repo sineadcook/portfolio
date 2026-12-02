@@ -28,9 +28,9 @@ PRESETS = {
     "50% High Div / 50% Value": {"High Dividend": .5, "Value": .5},
 }
 
-# ---------- project info (EDIT THESE) ----------
+# ---------- Team info ----------
 TEAM = ["Tyler Mahaffey", "Sinead Cook"]
-COURSE = "DS 201, Lafayette College"
+COURSE = "DS 201"
 
 
 # ---------- data + math ----------
@@ -127,7 +127,7 @@ tab0, tab1, tab2, tab3 = st.tabs(["Project Overview", "Portfolio Optimizer",
 
 # =====================================================================
 def render_overview():
-    # Full-sample numbers (ignore the sidebar year filter so the overview is stable)
+    # Full-sample numbers
     full = port.dropna(subset=STRATS)
     S_full = summarize(full[STRATS], full.rf)
 
